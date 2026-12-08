@@ -22,11 +22,11 @@ public class MenuManager implements Listener {
     public MenuManager(Main plugin) {
         lootFile = new File(plugin.getDataFolder(), "loot.yml");
         if (!lootFile.exists()) {
-            try { 
+            try {
                 plugin.getDataFolder().mkdirs();
-                lootFile.createNewFile(); 
-            } catch (IOException e) { 
-                e.printStackTrace(); 
+                lootFile.createNewFile();
+            } catch (IOException e) {
+                e.printStackTrace();
             }
         }
         lootConfig = YamlConfiguration.loadConfiguration(lootFile);
@@ -35,12 +35,12 @@ public class MenuManager implements Listener {
 
     public static void openRarityMenu(Player player, String rarity) {
         Inventory inv = Bukkit.createInventory(null, 54, "Лут: " + rarity.toUpperCase());
-        
-        List<ItemStack> items = lootStorage.getOrDefault(rarity, new ArrayList<>());
+
+        List<ItemStack> items = lootStorage.getOrDefault(rarity, new ArrayList<ItemStack>());
         for (int i = 0; i < Math.min(items.size(), 54); i++) {
             inv.setItem(i, items.get(i));
         }
-        
+
         openMenus.put(player.getUniqueId(), rarity);
         player.openInventory(inv);
     }
@@ -51,7 +51,7 @@ public class MenuManager implements Listener {
         if (!openMenus.containsKey(player.getUniqueId())) return;
 
         String rarity = openMenus.remove(player.getUniqueId());
-        List<ItemStack> items = new ArrayList<>();
+        List<ItemStack> items = new ArrayList<ItemStack>();
 
         for (ItemStack item : event.getInventory().getContents()) {
             if (item != null && !item.getType().isAir()) {
@@ -70,7 +70,7 @@ public class MenuManager implements Listener {
     }
 
     public static List<ItemStack> getRarityItems(String rarity) {
-        return lootStorage.getOrDefault(rarity, new ArrayList<>());
+        return lootStorage.getOrDefault(rarity, new ArrayList<ItemStack>());
     }
 
     private void loadAllLoot() {
@@ -78,9 +78,9 @@ public class MenuManager implements Listener {
         for (String rarity : lootConfig.getConfigurationSection("loot").getKeys(false)) {
             List<?> rawList = lootConfig.getList("loot." + rarity);
             if (rawList != null) {
-                List<ItemStack> items = new ArrayList<>();
+                List<ItemStack> items = new ArrayList<ItemStack>();
                 for (Object obj : rawList) {
-                    if (obj instanceof ItemStack item) items.add(item);
+                    if (obj instanceof ItemStack) items.add((ItemStack) obj);
                 }
                 lootStorage.put(rarity, items);
             }
