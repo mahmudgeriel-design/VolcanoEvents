@@ -6,7 +6,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
+import java.util.Arrays;
 
 public class VulcanCommand implements CommandExecutor {
     private final Main plugin;
@@ -41,16 +41,17 @@ public class VulcanCommand implements CommandExecutor {
                 sender.sendMessage(VulcanManager.color("&cИвент остановлен!"));
                 break;
             case "add":
-                if (!(sender instanceof Player player)) {
+                if (!(sender instanceof Player)) {
                     sender.sendMessage("Только для игроков!");
                     return true;
                 }
+                Player player = (Player) sender;
                 if (args.length < 2) {
                     player.sendMessage(VulcanManager.color("&cУкажите редкость: common, rare, epic, mythic, legendary"));
                     return true;
                 }
                 String rarity = args[1].toLowerCase();
-                if (!List.of("common", "rare", "epic", "mythic", "legendary").contains(rarity)) {
+                if (!Arrays.asList("common", "rare", "epic", "mythic", "legendary").contains(rarity)) {
                     player.sendMessage(VulcanManager.color("&cНеверная редкость! Выберите из: common, rare, epic, mythic, legendary"));
                     return true;
                 }
